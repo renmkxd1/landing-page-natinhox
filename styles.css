@@ -769,3 +769,11 @@ footer .share-btn{margin-bottom:12px}
 @media (hover:none){
   .featured-card:hover,.link-card:hover,.mini-project:hover,.support-banner-link:hover{transform:none}
 }
+
+/* Accessibility + small-screen nav (melhoria-landing) */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:420px){
+  .quick-nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .quick-nav::-webkit-scrollbar{display:none}
+  .quick-nav a{flex:0 0 auto;white-space:nowrap}
+}

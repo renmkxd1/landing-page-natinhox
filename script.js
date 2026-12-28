@@ -1,4 +1,4 @@
-﻿const year = document.getElementById("year");
+const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
 
 (function personalizeGreeting() {
@@ -47,6 +47,13 @@ function celebrate(originEl) {
   }
 }
 
+function fetchWithTimeout(url, ms = 8000) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), ms);
+  return fetch(url, { cache: "no-store", signal: controller.signal })
+    .finally(() => clearTimeout(timeout));
+}
+
 const liveDot = document.getElementById("statusDot");
 const liveOnPlatform = { twitch: false, kick: false };
 function updateLiveDot() {
@@ -65,7 +72,7 @@ function updateLiveDot() {
 
   function updateGame() {
     if (!gameEl) return;
-    fetch("https://decapi.me/twitch/game/natinhox", { cache: "no-store" })
+    fetchWithTimeout("https://decapi.me/twitch/game/natinhox")
       .then(response => response.ok ? response.text() : Promise.reject())
       .then(text => {
         const game = text.trim();
@@ -78,7 +85,7 @@ function updateLiveDot() {
 
   function updateViewerCount() {
     if (!viewerCount) return;
-    fetch("https://decapi.me/twitch/viewercount/natinhox", { cache: "no-store" })
+    fetchWithTimeout("https://decapi.me/twitch/viewercount/natinhox")
       .then(response => response.ok ? response.text() : Promise.reject())
       .then(text => {
         const count = Number(text.trim());
@@ -232,7 +239,7 @@ function revealBadge(el, text) {
 (function loadFollowerCount() {
   const el = document.getElementById("followerCount");
   if (!el) return;
-  fetch("https://decapi.me/twitch/followcount/natinhox", { cache: "no-store" })
+  fetchWithTimeout("https://decapi.me/twitch/followcount/natinhox")
     .then(response => response.ok ? response.text() : Promise.reject())
     .then(text => {
       const count = Number(text.trim());
@@ -245,7 +252,7 @@ function revealBadge(el, text) {
 (function loadGraciosaCommunityCount() {
   const el = document.getElementById("graciosaCount");
   if (!el) return;
-  fetch("https://discord.com/api/v10/invites/KwWGzyrzhn?with_counts=true", { cache: "no-store" })
+  fetchWithTimeout("https://discord.com/api/v10/invites/KwWGzyrzhn?with_counts=true")
     .then(response => response.ok ? response.json() : Promise.reject())
     .then(data => {
       const members = data.approximate_member_count;
